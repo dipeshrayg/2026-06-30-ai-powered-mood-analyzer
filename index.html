@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Mood Analyzer</title>
+    <style>
+        :root {
+            --bg-color: #101820;
+            --text-color: #ffffff;
+            --accent-color: #32cd32;
+            --font-family: 'Arial', sans-serif;
+            --border-radius: 8px;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #app {
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            background-color: #1c1f2b;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #d3d3d3;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 1.2rem;
+            display: block;
+            text-align: left;
+            margin-bottom: 12px;
+        }
+
+        input[type="text"],
+        input[type="range"] {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+            border: 1px solid #2a2d3e;
+            border-radius: var(--border-radius);
+            background-color: #181b26;
+            color: var(--text-color);
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border: none;
+            padding: 14px 24px;
+            font-size: 1.2rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 4px 10px rgba(50, 205, 50, 0.5);
+            background-color: #48d147;
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        #response {
+            margin-top: 20px;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: scale(1.02);
+        }
+
+        .loading {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <h1>AI-Powered Mood Analyzer</h1>
+    <p>Enter a sentence below, and let our AI analyze your mood based on your input.</p>
+    <label for="user-input">Enter text to analyze your mood:</label>
+    <input type="text" id="user-input" placeholder="Type your message here..." aria-label="Enter mood text for analysis"><br>
+    <button id="submit-btn">Analyze Mood</button>
+    <button id="reset-btn">Reset</button>
+    <div id="response" role="region" aria-live="polite"></div>
+    <label for="mood-slider">Adjust Mood Sensitivity:</label>
+    <input type="range" id="mood-slider" min="1" max="10" value="5" aria-label="Adjust mood sensitivity">
+    <div id="sensitivity-display">Mood Sensitivity: 5</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
